@@ -273,20 +273,30 @@ const CreateWizard = () => {
                                             transition={{ delay: index * 0.1 }}
                                             className="group relative aspect-square rounded-xl overflow-hidden bg-neutral-900 border border-white/10"
                                         >
-                                            {/* Base Image */}
+                                            {/* Display AI-generated image or original as fallback */}
                                             <img
-                                                src={result.originalImage}
+                                                src={result.generatedImage || result.originalImage}
                                                 alt={`${result.styleConfig.name} style`}
-                                                className={`w-full h-full object-cover ${result.styleConfig.cssFilter}`}
+                                                className="w-full h-full object-cover"
                                             />
 
-                                            {/* CSS Overlay for Style Simulation */}
-                                            <div className={`absolute inset-0 ${result.styleConfig.cssOverlay}`} />
+                                            {/* Error indicator if generation failed */}
+                                            {result.error && (
+                                                <div className="absolute top-2 right-2 px-2 py-1 bg-red-500/90 text-white text-xs rounded">
+                                                    Failed
+                                                </div>
+                                            )}
 
                                             {/* Hover Overlay */}
                                             <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2">
                                                 <p className="text-white font-semibold">{result.styleConfig.name}</p>
                                                 <p className="text-neutral-300 text-sm">{result.styleConfig.description}</p>
+                                                {result.generatedImage && (
+                                                    <p className="text-green-400 text-xs">✓ AI Generated</p>
+                                                )}
+                                                {result.error && (
+                                                    <p className="text-red-400 text-xs px-2 text-center">{result.error}</p>
+                                                )}
                                             </div>
                                         </motion.div>
                                     ))}
